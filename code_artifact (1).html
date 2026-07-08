@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <title>របាយការណ៍ផែនការយុទ្ធសាស្ត្រ - បន្ទាយមានជ័យ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html-docx-js/0.3.1/html-docx.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Siemreap&display=swap');
+        body { font-family: 'Siemreap', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+    <div id="report-content" class="max-w-4xl mx-auto bg-white p-10 shadow-2xl border border-gray-200">
+        <h1 class="text-3xl font-bold text-center text-blue-900 mb-2">របាយការណ៍ផែនការយុទ្ធសាស្ត្រអភិវឌ្ឍន៍ឃុំ-សង្កាត់</h1>
+        <h2 class="text-xl text-center text-gray-600 mb-8">ខេត្តបន្ទាយមានជ័យ ឆ្នាំ ២០២៥</h2>
+        
+        <div class="space-y-8 text-justify">
+            <section>
+                <h3 class="text-xl font-bold text-blue-800 border-b-2 border-blue-200 mb-4">១. ការវិភាគប្រជាសាស្ត្រតាមក្រុង/ស្រុក</h3>
+                <div class="h-80 w-full">
+                    <canvas id="populationChart"></canvas>
+                </div>
+                <p class="mt-6 text-gray-700 leading-relaxed">
+                    ផ្អែកលើទិន្នន័យឆ្នាំ ២០២៥ ខេត្តបន្ទាយមានជ័យមានចំនួនប្រជាជនសរុប ៨៧៩,៥៨៥ នាក់។ ស្រុកមង្គលបូរីមានចំនួនប្រជាជនខ្ពស់ជាងគេគឺ ១៨៣,១៣៦ នាក់ ដែលតម្រូវឱ្យមានការកំណត់ជាអាទិភាពក្នុងផែនការអភិវឌ្ឍន៍ហេដ្ឋារចនាសម្ព័ន្ធសង្គម និងសេវាសាធារណៈ។
+                </p>
+            </section>
+
+            <section>
+                <h3 class="text-xl font-bold text-blue-800 border-b-2 border-blue-200 mb-4">២. មតិយោបល់ និងការតម្រង់ទិស</h3>
+                <div class="border-l-4 border-green-500 pl-4 py-3 bg-gray-50 italic">
+                    "ការអភិវឌ្ឍប្រកបដោយចីរភាពនៅថ្នាក់ឃុំ-សង្កាត់ គឺជាមូលដ្ឋានគ្រឹះនៃការលើកកម្ពស់ជីវភាពប្រជាពលរដ្ឋខេត្តបន្ទាយមានជ័យ។ ការចូលរួមរបស់ប្រជាពលរដ្ឋក្នុងដំណើរការរៀបចំផែនការ គឺជារឿងចាំបាច់បំផុត។" 
+                    <p class="text-sm font-bold mt-2">- អភិបាលនៃគណៈអភិបាលខេត្ត</p>
+                </div>
+                <div class="mt-6 border-2 border-dashed border-gray-300 p-10 text-center text-gray-500">
+                    
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto mt-8 flex justify-center">
+        <button onclick="exportToWord()" class="bg-blue-900 text-white px-10 py-4 rounded-full shadow-xl hover:bg-blue-800 transition font-bold text-lg">
+            ទាញយករបាយការណ៍ (MS-Word)
+        </button>
+    </div>
+
+    <script>
+        let chartInstance = null;
+
+        function renderChart() {
+            // Clean-up logic: លុបក្រាហ្វិកចាស់មុននឹងបង្កើតថ្មី
+            const canvas = document.getElementById('populationChart');
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+
+            const ctx = canvas.getContext('2d');
+            chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['ប៉ោយប៉ែត', 'មង្គលបូរី', 'ភ្នំស្រុក', 'ព្រះនេត្រព្រះ', 'អូរជ្រៅ', 'សិរីសោភ័ណ', 'ថ្មពួក', 'ស្វាយចេក', 'ម៉ាឡៃ'],
+                    datasets: [{
+                        label: 'ចំនួនប្រជាជន (នាក់)',
+                        data: [118703, 183136, 66280, 116358, 64892, 111461, 78303, 77430, 63022],
+                        backgroundColor: '#2563eb'
+                    }]
+                },
+                options: { 
+                    responsive: true, 
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function exportToWord() {
+            const content = document.getElementById('report-content').innerHTML;
+            const styledHtml = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><meta charset='utf-8'><title>Report</title>
+                <style>
+                    body { font-family: 'Khmer OS Siemreap', sans-serif; }
+                    h1 { color: #1e3a8a; }
+                </style>
+                </head><body>${content}</body></html>`;
+            
+            const blob = htmlDocx.asBlob(styledHtml);
+            saveAs(blob, 'ផែនការយុទ្ធសាស្ត្រ_បន្ទាយមានជ័យ_២០២៥.docx');
+        }
+
+        window.onload = renderChart;
+    </script>
+</body>
+</html>
